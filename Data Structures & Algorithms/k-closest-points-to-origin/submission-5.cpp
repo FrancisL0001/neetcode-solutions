@@ -1,0 +1,23 @@
+class Solution {
+public:
+    vector<vector<int>> kClosest(vector<vector<int>>& points, int k) {
+        priority_queue<pair<float, vector<int>>> pq;
+
+        for (const auto& point : points){
+            float dist = sqrt(point[0] * point[0] + point[1] * point[1]);
+            pq.push(make_pair(dist, point));
+
+            if (pq.size() > k){
+                pq.pop();
+            }
+        }
+
+        vector<vector<int>> res;
+        while (pq.size() > 0){
+            res.push_back(pq.top().second);
+            pq.pop();
+        }
+
+        return res;
+    }
+};
